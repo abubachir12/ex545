@@ -1,0 +1,135 @@
+:root {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --text: #1a1a2e;
+  --accent: #4a6cf7;
+  --border: #dde3ec;
+  --error: #e74c3c;
+}
+body.dark {
+  --bg: #121212;
+  --card: #1e1e2e;
+  --text: #e0e0e0;
+  --accent: #7c9aff;
+  --border: #333355;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  transition: background .3s, color .3s;
+}
+
+.converter {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 30px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.12);
+  border: 1px solid var(--border);
+  transition: background .3s, border .3s;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.field { margin-bottom: 16px; }
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  opacity: .85;
+}
+
+select, input[type="number"], input[type="text"] {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border .2s, background .3s;
+}
+
+select:focus, input:focus { border-color: var(--accent); }
+
+input[readonly] {
+  font-weight: 700;
+  color: var(--accent);
+  cursor: default;
+}
+
+.row { display: flex; gap: 10px; }
+.row .field { flex: 1; }
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .2s, transform .1s;
+}
+.btn:hover { opacity: .9; }
+.btn:active { transform: scale(.98); }
+
+.btn.secondary {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  margin-top: 10px;
+}
+
+.error {
+  color: var(--error);
+  font-size: 13px;
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.author {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  opacity: .65;
+  text-align: center;
+  line-height: 1.6;
+}
